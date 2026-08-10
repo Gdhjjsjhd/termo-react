@@ -1,38 +1,118 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+﻿.app {
+  font-family: Arial, sans-serif;
   min-height: 100vh;
+  background: #121212;
+  color: #f1f1f1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 24px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.board {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  gap: 8px;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #444;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  background: #1e1e1e;
+}
+
+.cell.correto {
+  background: #538d4e;
+  border-color: #538d4e;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.cell.presente {
+  background: #b59f3b;
+  border-color: #b59f3b;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.cell.incorreto {
+  background: #3a3a3c;
+  border-color: #3a3a3c;
+  color: white;
+}
+
+.message,
+.final-text {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #222;
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.key {
+  min-width: 40px;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #2a2a2a;
+  color: #f1f1f1;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.key.correto {
+  background: #538d4e;
+}
+
+.key.presente {
+  background: #b59f3b;
+}
+
+.key.incorreto {
+  background: #3a3a3c;
+}
+
+.key.action {
+  min-width: 80px;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: repeat(5, 44px);
   }
-  to {
-    transform: rotate(360deg);
+
+  .cell {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
   }
 }
